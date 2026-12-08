@@ -7,6 +7,7 @@ vim.g.loaded_netrwPlugin = 0                  -- Disable netrw. 🚮 (comment fr
 vim.g.loaded_python3_provider = 0             -- fuck python
 vim.g.loaded_perl_provider = 0                -- fuck perl
 vim.opt.shortmess:append("I")                 -- Disable start menu
+
 vim.opt.completeopt = 'menu,menuone,noselect' -- disable built-in completion
 
 vim.g.mapleader = " "                         -- leader key (Space)
@@ -43,8 +44,8 @@ vim.o.wrap = true                             -- wrap
 vim.o.linebreak = true                        -- "inteligent" wrap
 vim.o.spell = true                            -- enable spell checking
 
-vim.opt.path:append({ "/usr/lib/gcc/**/include", "**" })
-
+vim.opt.path:append("/usr/lib/gcc/**/include")
+vim.opt.path:append("**")
 
 -------------------------------------------------------------------------------
 -- Diagnostics
@@ -131,19 +132,18 @@ vim.api.nvim_create_autocmd('PackChanged', {
 })
 
 vim.pack.add({
-    "https://github.com/chomosuke/typst-preview.nvim",
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/nvim-mini/mini.extra",
     "https://github.com/nvim-mini/mini.pick",
     "https://github.com/nvim-treesitter/nvim-treesitter",
-    "https://github.com/sainnhe/gruvbox-material",
     "https://github.com/stevearc/oil.nvim",
-    "https://github.com/wakatime/vim-wakatime",
     "https://github.com/tommcdo/vim-lion",
+    "https://github.com/wakatime/vim-wakatime",
 
-    "https://github.com/hugoocoto/nvim-lu",
+    "https://github.com/sainnhe/gruvbox-material",
     "https://github.com/rhysd/vim-llvm",
     "https://github.com/hugoocoto/nvim-gogh",
+
     {
         src = "https://github.com/saghen/blink.cmp",
         version = vim.version.range("^1"),
@@ -153,10 +153,6 @@ vim.pack.add({
 -------------------------------------------------------------------------------
 -- Plugin setup
 -------------------------------------------------------------------------------
-require 'typst-preview'.setup {
-    dependencies_bin = { ['tinymst'] = 'tinymst' }
-}
-
 require 'mini.extra'.setup()
 require 'mini.pick'.setup()
 require 'oil'.setup()
@@ -307,5 +303,4 @@ vim.lsp.enable({
     'jdtls',
     'zls',
     'rust_analyzer',
-    'terraformls'
 })

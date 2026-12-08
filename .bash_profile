@@ -14,3 +14,7 @@ fi
 
 [[ "$PWD" == "$HOME" ]] && command -v "todo" &>/dev/null && todo --week
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/hugo/.local/bin:$PATH"

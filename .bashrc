@@ -75,3 +75,7 @@ function gc(){
         git commit -e
     fi
 }
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/hugo/.local/bin:$PATH"
