@@ -128,6 +128,22 @@ main() {
     backup_conflicts
     "$DOTS/update.sh"
 
+    if command -v gsettings &>/dev/null; then
+        if [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+            gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null || true
+        elif command -v dbus-run-session &>/dev/null; then
+            dbus-run-session -- gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null || true
+        fi
+    fi
+
+    if [ -f "$HOME/.config/clocks-theme/open-first.c" ] && command -v cc &>/dev/null && command -v pkg-config &>/dev/null; then
+        mkdir -p "$HOME/.cache/clocks-theme"
+        # shellcheck disable=SC2046
+        cc -shared -fPIC -O2 "$HOME/.config/clocks-theme/open-first.c" \
+            -o "$HOME/.cache/clocks-theme/open-first.so" \
+            $(pkg-config --cflags --libs gtk4) -ldl
+    fi
+
     export PATH="$HOME/.local/share/pm/bin:$HOME/.local/bin:$PATH"
     [ -e /dev/fuse ] || export APPIMAGE_EXTRACT_AND_RUN=1
 

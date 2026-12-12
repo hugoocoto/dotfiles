@@ -1,0 +1,19 @@
+#!/bin/sh
+mkdir -p "$HOME/.config/dconf" "$HOME/.config/clocks-theme" "$HOME/.cache/clocks-theme"
+[ -e "$HOME/.config/clocks-theme/dconf" ] || [ -L "$HOME/.config/clocks-theme/dconf" ] || \
+    ln -s "$HOME/.config/dconf" "$HOME/.config/clocks-theme/dconf"
+
+SRC="$HOME/.config/clocks-theme/open-first.c"
+SO="$HOME/.cache/clocks-theme/open-first.so"
+if [ -f "$SRC" ] && { [ ! -f "$SO" ] || [ "$SRC" -nt "$SO" ]; }; then
+    # shellcheck disable=SC2046
+    cc -shared -fPIC -O2 "$SRC" -o "$SO.tmp" $(pkg-config --cflags --libs gtk4) -ldl 2>/dev/null \
+        && mv "$SO.tmp" "$SO" || rm -f "$SO.tmp"
+fi
+
+if [ -f "$SO" ]; then
+    exec env XDG_CONFIG_HOME="$HOME/.config/clocks-theme" \
+        LD_PRELOAD="${SO}${LD_PRELOAD:+:$LD_PRELOAD}" \
+        /usr/bin/gnome-clocks "$@"
+fi
+exec env XDG_CONFIG_HOME="$HOME/.config/clocks-theme" /usr/bin/gnome-clocks "$@"

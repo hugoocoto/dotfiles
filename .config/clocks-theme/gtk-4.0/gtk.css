@@ -1,0 +1,145 @@
+/* Gogh (dark Gruvbox Material) theme for GNOME Clocks
+ * Palette: ~/code/base16/schemes/gogh.yaml & ~/.config/nvim/colors/gogh.lua
+ * Main bg matches nvim (Normal bg=NONE over foot #141617); secondary surfaces match StatusLine/PMenu (#1d2021).
+ */
+
+@define-color window_bg_color #141617;
+@define-color window_fg_color #d4be98;
+@define-color view_bg_color #141617;
+@define-color view_fg_color #d4be98;
+@define-color headerbar_bg_color #141617;
+@define-color headerbar_fg_color #d4be98;
+@define-color headerbar_backdrop_color #141617;
+@define-color sidebar_bg_color #141617;
+@define-color sidebar_fg_color #d4be98;
+@define-color sidebar_backdrop_color #141617;
+@define-color dialog_bg_color #141617;
+@define-color dialog_fg_color #d4be98;
+@define-color card_bg_color #1d2021;
+@define-color card_fg_color #d4be98;
+@define-color popover_bg_color #1d2021;
+@define-color popover_fg_color #d4be98;
+
+:root {
+  /* Surfaces */
+  --window-bg-color: #141617;
+  --window-fg-color: #d4be98;
+  --view-bg-color: #141617;
+  --view-fg-color: #d4be98;
+  --headerbar-bg-color: #141617;
+  --headerbar-fg-color: #d4be98;
+  --headerbar-backdrop-color: #141617;
+  --headerbar-border-color: #282828;
+  --sidebar-bg-color: #141617;
+  --sidebar-fg-color: #d4be98;
+  --sidebar-backdrop-color: #141617;
+  --sidebar-border-color: #282828;
+  --card-bg-color: #1d2021;
+  --card-fg-color: #d4be98;
+  --dialog-bg-color: #141617;
+  --dialog-fg-color: #d4be98;
+  --popover-bg-color: #1d2021;
+  --popover-fg-color: #d4be98;
+
+  /* Accent (base0B green, matching foot selection) */
+  --accent-bg-color: #a9b665;
+  --accent-fg-color: #141617;
+  --accent-color: #a9b665;
+
+  /* Semantic colors */
+  --destructive-bg-color: #ea6962;
+  --destructive-fg-color: #141617;
+  --destructive-color: #ea6962;
+  --error-bg-color: #ea6962;
+  --error-fg-color: #141617;
+  --error-color: #ea6962;
+  --success-bg-color: #a9b665;
+  --success-fg-color: #141617;
+  --success-color: #a9b665;
+  --warning-bg-color: #d8a657;
+  --warning-fg-color: #141617;
+  --warning-color: #d8a657;
+
+  /* World clock day/twilight/night pill palette */
+  --blue-3: #7daea3;
+  --orange-3: #e78a4e;
+  --yellow-5: #d8a657;
+
+  /* Typography */
+  font-family: "Iosevka", "Iosevka Nerd Font Propo", "Iosevka Nerd Font", monospace;
+  font-size: 125%;
+}
+
+/* World */
+.clock-time {
+  font-size: 2.4em;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.clocks-standalone-label,
+.clocks-ringing-label {
+  font-size: 6.5em;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.clocks-standalone-label-small {
+  font-size: 4.5em;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Alarms */
+.alarm-time {
+  font-size: 3em;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.clocks-alarm-setup-time {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timer */
+.clocks-timer-label {
+  font-size: 60pt;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-countdown {
+  font-size: 52pt;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.clocks-spinbutton {
+  font-size: 50pt;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stopwatch */
+.stopped-stopwatch label,
+.running-stopwatch label,
+.paused-stopwatch label {
+  font-size: 90px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.stopped-stopwatch .seconds-label,
+.running-stopwatch .seconds-label,
+.paused-stopwatch .seconds-label {
+  font-weight: bold;
+}
+
+.stopped-stopwatch .milliseconds-label,
+.running-stopwatch .milliseconds-label,
+.paused-stopwatch .milliseconds-label {
+  font-size: 64px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
