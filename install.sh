@@ -21,6 +21,8 @@ for arg in "$@"; do
     esac
 done
 
+has_tty() { ( : </dev/tty ) 2>/dev/null; }
+
 ask() {
     local prompt="$1" default="${2:-y}" ans=""
     case "$MODE" in
@@ -28,7 +30,7 @@ ask() {
         yes)  [[ "$default" == "y" ]] && return 0 || return 1 ;;
     esac
     local hint="Y/n"; [[ "$default" == "n" ]] && hint="y/N"
-    if [ -r /dev/tty ]; then
+    if has_tty; then
         read -rp "$prompt [$hint] " ans </dev/tty || true
     fi
     ans="${ans:-$default}"
@@ -88,7 +90,7 @@ main() {
         exit 1
     }
 
-    if [ -r /dev/tty ]; then sudo -v </dev/tty; else sudo -v; fi
+    if has_tty; then sudo -v </dev/tty; else sudo -v; fi
 
     # 1. Bootstrap git and clone/update repo
     sudo pacman -Sy --needed --noconfirm git base-devel
@@ -103,7 +105,7 @@ main() {
     # 2. Optional mirrorlist update
     if ask "Update pacman mirrorlist with reflector?" n; then
         local country="France"
-        if [ "$MODE" = "interactive" ] && [ -r /dev/tty ]; then
+        if [ "$MODE" = "interactive" ] && has_tty; then
             read -rp "Reflector country [France]: " input </dev/tty || true
             country="${input:-France}"
         fi
