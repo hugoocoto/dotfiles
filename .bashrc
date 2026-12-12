@@ -59,15 +59,6 @@ export JDTLS_HOME=/usr/share/java/jdtls
 
 PS1='\[\033[30;1m\]\w\[\033[0m\] '
 
-function command_not_found_handle() {
-    if [[ -x "$HOME/code/lang/a.out" ]]; then
-        echo -e "\e[31m$(compgen -c | "$HOME/code/lang/a.out" "$1")\e[0m"
-    else
-        printf 'bash: %s: command not found\n' "$1" >&2
-        return 127
-    fi
-}
-
 function openrepo(){
     url=$(git remote get-url origin 2>/dev/null)
     [ -n "$url" ] && xdg-open "$url"
