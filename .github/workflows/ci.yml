@@ -7,6 +7,10 @@ on:
     - cron: '0 6 * * 1' # weekly check against Arch rolling-release drift
   workflow_dispatch:
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   arch-install:
     runs-on: ubuntu-latest
@@ -25,7 +29,7 @@ jobs:
           chmod 440 /etc/sudoers.d/wheel
 
       - name: Checkout dotfiles
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Copy repo to test user and check static hygiene
         run: |
@@ -40,7 +44,9 @@ jobs:
 
       - name: Run install.sh (piped, simulating curl | bash)
         run: |
-          su -w GH_TOKEN,DOTFILES_SKIP_PULL - tester -c 'bash -s -- --yes < ~/dotfiles/install.sh'
+          su -w GH_TOKEN,DOTFILES_SKIP_PULL - tester -c 'bash -s -- --yes < ~/dotfiles/install.sh' \
+            | tee /tmp/install.log
+          ! grep -qE '(^ERR -|Error: \[)' /tmp/install.log
 
       - name: Verify installation, backups, symlinks, and smoke tests
         run: |
@@ -68,10 +74,11 @@ jobs:
             # Shell & tools smoke tests
             bash -i -c "exit"
             tmux -V
-            command -v pm
-            command -v nvim
+            command -v pm nvim mybar zrun
             [ -e /dev/fuse ] || export APPIMAGE_EXTRACT_AND_RUN=1
-            nvim --headless +qa
+            nvim_out="$(nvim --headless +"if !empty(v:errmsg) | cquit 1 | endif" +qa 2>&1)"
+            [ -z "$nvim_out" ] || printf "%s\n" "$nvim_out"
+            ! grep -qE "^Error in |^E[0-9]+:" <<< "$nvim_out"
           '
 
       - name: Verify idempotency (second run)

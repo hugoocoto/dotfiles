@@ -150,7 +150,6 @@ vim.pack.add({
 
     "https://github.com/sainnhe/gruvbox-material",
     "https://github.com/rhysd/vim-llvm",
-    "https://github.com/hugoocoto/nvim-gogh",
 
     {
         src = "https://github.com/saghen/blink.cmp",

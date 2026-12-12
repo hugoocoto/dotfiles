@@ -46,7 +46,6 @@ Packages = {
     ur.Fetch { user = "hugoocoto", file = "yaci/yaci.lua" },
     ur.Github { user = "hugoocoto", repo = "zrun", cmd = "make raylib && zig build", artifact = "zig-out/bin/zrun" },
     ur.Github { user = "hugoc10", repo = "pdfjoin", cmd = "chmod +x pdfjoin" },
-    ur.Fetch { user = "hugoocoto", file = "b/b.lua" },
     {
         url = "https://github.com/hugoc10/isf/releases/download/nightly/isf-" .. isf_arch,
         name = "isf",
