@@ -13,6 +13,11 @@ System = {
 
 local ur = require 'ur'
 
+-- Use direct definitions for the transferred repositories until the registry is updated.
+local machine = io.popen("uname -m")
+local isf_arch = machine and machine:read("*l") or "x86_64"
+if machine then machine:close() end
+
 --[[
     Package possible fields:
     - url: url to the file
@@ -35,21 +40,35 @@ Packages = {
 
     -- My tools
     ur.Fetch { user = "hugoocoto", file = "wallpaper/wallpaper.lua" },
-    ur.Fetch { user = "hugoocoto", file = "dv/dv.lua" },
     ur.Fetch { user = "hugoocoto", file = "tui-do/tui-do.lua" },
     ur.Fetch { user = "hugoocoto", file = "vicel/vicel.lua" },
     ur.Fetch { user = "hugoocoto", file = "fetch/fetch.lua" },
-    ur.Fetch { user = "hugoocoto", file = "eqnx/eqnx.lua" },
     ur.Fetch { user = "hugoocoto", file = "yaci/yaci.lua" },
-    ur.Fetch { user = "hugoocoto", file = "zrun/zrun.lua" },
-    ur.Fetch { user = "hugoocoto", file = "pdfjoin/pdfjoin.lua" },
+    ur.Github { user = "hugoocoto", repo = "zrun", cmd = "make raylib && zig build", artifact = "zig-out/bin/zrun" },
+    ur.Github { user = "hugoc10", repo = "pdfjoin", cmd = "chmod +x pdfjoin" },
     ur.Fetch { user = "hugoocoto", file = "b/b.lua" },
-    ur.Fetch { user = "hugoocoto", file = "tetris/tetris.lua" },
-    ur.Fetch { user = "hugoocoto", file = "st/st.lua" },
-    ur.Fetch { user = "hugoocoto", file = "isf/isf.lua" },
-    ur.Fetch { user = "hugoocoto", file = "mybar/mybar.lua" },
-    ur.Fetch { user = "hugoocoto", file = "send2kodi/send2kodi.lua" },
-    ur.Fetch { user = "hugoocoto", file = "wl2kodi/wl2kodi.lua" },
+    {
+        url = "https://github.com/hugoc10/isf/releases/download/nightly/isf-" .. isf_arch,
+        name = "isf",
+        build = "chmod +x isf",
+    },
+    ur.Github {
+        user = "hugoc10",
+        repo = "mybar",
+        cmd  = 'make && install -Dm755 -t "$HOME/.local/lib/mybar/modules" modules/*.so',
+    },
+    ur.Github {
+        user = "hugoc10",
+        repo = "send2kodi",
+        cmd  = "chmod +x send2kodi",
+    },
+    ur.Github {
+        user = "hugoc10",
+        repo = "wl2kodi",
+        cmd  = "chmod +x wl2kodi",
+    },
 
     ur.Github { user = "hugoocoto", repo = "zwatch", cmd = ":" },
+
+    ur.Fetch { user = "hugoocoto", file = "wii-slide-controller/wii-slide-controller.lua" },
 }

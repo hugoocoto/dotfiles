@@ -1,0 +1,85 @@
+name: Test Arch Install
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # weekly check against Arch rolling-release drift
+  workflow_dispatch:
+
+jobs:
+  arch-install:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DOTFILES_SKIP_PULL: "1"
+
+    steps:
+      - name: Prepare Arch container and test user
+        run: |
+          pacman -Syu --noconfirm sudo git
+          useradd -m -G wheel -s /bin/bash tester
+          echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' > /etc/sudoers.d/wheel
+          chmod 440 /etc/sudoers.d/wheel
+
+      - name: Checkout dotfiles
+        uses: actions/checkout@v4
+
+      - name: Copy repo to test user and check static hygiene
+        run: |
+          bash -n install.sh update.sh .local/bin/*.sh
+          ! grep -rn '/home/hugo' . --exclude-dir=.git --exclude-dir=.github --exclude=.fs.map
+          cp -a "$GITHUB_WORKSPACE" /home/tester/dotfiles
+          rm -f /home/tester/dotfiles/.fs.map
+          chown -R tester:tester /home/tester/dotfiles
+          # Ensure /etc/skel defaults exist to verify *.bak backup behavior
+          touch /home/tester/.bashrc /home/tester/.bash_profile
+          chown tester:tester /home/tester/.bashrc /home/tester/.bash_profile
+
+      - name: Run install.sh (piped, simulating curl | bash)
+        run: |
+          su -w GH_TOKEN,DOTFILES_SKIP_PULL - tester -c 'bash -s -- --yes < ~/dotfiles/install.sh'
+
+      - name: Verify installation, backups, symlinks, and smoke tests
+        run: |
+          su - tester -c '
+            set -euo pipefail
+            export PATH="$HOME/.local/share/pm/bin:$HOME/.local/bin:$PATH"
+
+            # Backups of default /etc/skel files
+            test -f "$HOME/.bashrc.bak"
+            test -f "$HOME/.bash_profile.bak"
+
+            # Every symlink recorded in .fs.map is valid
+            while IFS="|" read -r src dst; do
+              test -L "$dst"
+              test -e "$dst"
+            done < "$HOME/dotfiles/.fs.map"
+
+            # /etc/keyd config installed
+            cmp -s "$HOME/dotfiles/system/etc/keyd/default.conf" /etc/keyd/default.conf
+
+            # Expected dirs exist
+            test -d "$HOME/Pictures/Screenshots"
+            test -d "$HOME/Pictures/Wallpapers/walls"
+
+            # Shell & tools smoke tests
+            bash -i -c "exit"
+            tmux -V
+            command -v pm
+            command -v nvim
+            [ -e /dev/fuse ] || export APPIMAGE_EXTRACT_AND_RUN=1
+            nvim --headless +qa
+          '
+
+      - name: Verify idempotency (second run)
+        run: |
+          su -w GH_TOKEN,DOTFILES_SKIP_PULL - tester -c '
+            set -euo pipefail
+            out="$(bash ~/dotfiles/install.sh --no-optional)"
+            echo "$out"
+            grep -q "Everything is up-to-date" <<< "$out"
+            ! grep -q "^ERR -" <<< "$out"
+          '

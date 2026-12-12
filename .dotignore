@@ -1,5 +1,9 @@
 .fs.map
+.dotignore
+.github/
 README.md
 mutt-wizard-arch-outlook-guide.md
 update.sh
-.dotignore
+install.sh
+packages.txt
+system/

@@ -92,9 +92,17 @@ vim.keymap.set('n', '<leader>ls', function()
     end
 end)
 
--- bold and italic for typst
-vim.keymap.set('x', '<C-b>', [[c**<esc>P]])
-vim.keymap.set('x', '<C-i>', [[c__<esc>P]])
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+    pattern = { "*.typ" },
+    callback = function()
+        -- bold and italic for typst
+        vim.keymap.set('x', '<C-b>', [[c**<esc>P]])
+        vim.keymap.set('x', '<C-i>', [[c__<esc>P]])
+        -- zwatch preview
+        vim.keymap.set('n', '<leader>zw', [[:!zwatch %<CR>]])
+    end,
+})
+
 
 vim.keymap.set('n', '<Leader>f/', '<Cmd>Pick history scope="/"<CR>', { desc = '"/" history' })
 vim.keymap.set('n', '<Leader>f:', '<Cmd>Pick history scope=":"<CR>', { desc = '":" history' })

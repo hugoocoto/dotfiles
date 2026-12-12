@@ -17,7 +17,11 @@ FILES="$(git -C "$HERE" ls-files -z | tr '\0' '\n')"
 if [ -f "$HERE/.dotignore" ]; then
     while IFS= read -r pattern || [ -n "$pattern" ]; do
         [[ "$pattern" =~ ^#|^$ ]] && continue
-        FILES="$(grep -vxF "$pattern" <<< "$FILES")"
+        if [[ "$pattern" == */ ]]; then
+            FILES="$(awk -v p="$pattern" 'index($0, p) != 1' <<< "$FILES")"
+        else
+            FILES="$(grep -vxF "$pattern" <<< "$FILES" || true)"
+        fi
     done < "$HERE/.dotignore"
 fi
 

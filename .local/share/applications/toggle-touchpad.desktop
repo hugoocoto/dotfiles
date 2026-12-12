@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Toggle touchpad
-Exec=/home/hugo/.local/bin/toggle_touchpad.sh
+Exec=toggle_touchpad.sh
 Icon=utilities-terminal
 Type=Application
 

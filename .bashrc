@@ -51,7 +51,7 @@ export MANPAGER="nvim +Man!"
 export MANROFFOPT="-P -c"
 export XDG_DATA_HOME="$HOME/.local/share"
 
-export PATH="$PATH:$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
 export PATH="$PATH:$HOME/.cargo/bin"
 export PATH="$PATH:$HOME/.local/share/pm/bin" # https://github.com/hugoocoto/pm
 export JAVA_HOME=/usr/lib/jvm/default
@@ -60,7 +60,12 @@ export JDTLS_HOME=/usr/share/java/jdtls
 PS1='\[\033[30;1m\]\w\[\033[0m\] '
 
 function command_not_found_handle() {
-    echo -e "\e[31m$(compgen -c | ~/code/lang/a.out $1)\e[0m"
+    if [[ -x "$HOME/code/lang/a.out" ]]; then
+        echo -e "\e[31m$(compgen -c | "$HOME/code/lang/a.out" "$1")\e[0m"
+    else
+        printf 'bash: %s: command not found\n' "$1" >&2
+        return 127
+    fi
 }
 
 function openrepo(){
@@ -76,6 +81,3 @@ function gc(){
     fi
 }
 
-
-# Added by Antigravity CLI installer
-export PATH="/home/hugo/.local/bin:$PATH"
