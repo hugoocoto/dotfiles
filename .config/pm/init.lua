@@ -36,6 +36,8 @@ Packages = {
 
     ur.Fetch { user = "hugoocoto", file = "nvim-nightly/nvim.lua" },
     ur.Fetch { user = "hugoocoto", file = "helium/helium.lua" },
+    ur.Fetch { user = "hugoocoto", file = "ladybird/ladybird.lua" },
+    ur.Fetch { user = "hugoocoto", file = "sioyek/sioyek.lua" },
     ur.Fetch { user = "hugoocoto", file = "infinipaint/infinipaint.lua" },
 
     -- My tools
@@ -69,5 +71,6 @@ Packages = {
 
     ur.Github { user = "hugoocoto", repo = "zwatch", cmd = ":" },
 
+    ur.Fetch { user = "hugoocoto", file = "webpptx/webpptx.lua" },
     ur.Fetch { user = "hugoocoto", file = "wii-slide-controller/wii-slide-controller.lua" },
 }
